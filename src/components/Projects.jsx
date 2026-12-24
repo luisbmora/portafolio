@@ -1,74 +1,88 @@
 import { useRef } from 'react'
-import { gsap, useGSAP, MOTION_OK } from '../lib/gsap'
+import { gsap } from '../lib/gsap'
 import { useReveal } from '../hooks/useReveal'
 import { projects } from '../data/portfolio'
 
-// Cada proyecto vive en su propia "escena" alta. Al llegar con el scroll, la tarjeta se queda
-// fija (sticky), crece y muestra el detalle; al seguir bajando vuelve a su tamaño compacto.
-// Todo va ligado al scroll (scrub), así que subir o bajar la reproduce hacia adelante o atrás.
+// Tarjetas compactas en cuadrícula.
+// - Con mouse: al pasar encima se abre el detalle completo como una capa sobre las demás
+//   (no mueve la página) y al quitar el mouse se cierra de inmediato.
+// - En touch (sin hover): un toque abre/cierra la tarjeta.
+// - Con teclado: al enfocar la tarjeta (Tab) se abre.
 
 const pad = (n) => String(n).padStart(2, '0')
+const canHover = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches
+const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 export default function Projects() {
   const ref = useRef(null)
   useReveal(ref)
 
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia()
-      mm.add(
-        { desktop: '(min-width: 900px)', motion: MOTION_OK },
-        (ctx) => {
-          const { desktop, motion } = ctx.conditions
-          if (!motion) return // con "reducir movimiento" todo queda abierto (ver CSS)
+  const open = (item) => {
+    const details = item.querySelector('.pcard__details')
+    // Fija la altura del hueco para que la cuadrícula no se mueva mientras la tarjeta crece
+    // (si se estaba cerrando, se reabre desde donde iba)
+    if (!item.classList.contains('is-open')) {
+      item.style.height = `${item.offsetHeight}px`
+      item.classList.add('is-open')
+    }
+    gsap.killTweensOf(details)
+    gsap.to(details, { height: 'auto', autoAlpha: 1, duration: reduced() ? 0 : 0.35, ease: 'power2.out' })
+    gsap.fromTo(
+      item.querySelectorAll('[data-stagger]'),
+      { y: 12, autoAlpha: 0 },
+      { y: 0, autoAlpha: 1, duration: reduced() ? 0 : 0.3, stagger: 0.05, delay: 0.05, ease: 'power2.out' }
+    )
+  }
 
-          gsap.utils.toArray('.pscene', ref.current).forEach((scene) => {
-            const card = scene.querySelector('.pcard')
-            const details = scene.querySelector('.pcard__details')
-            // Funciones: se recalculan si cambia el tamaño de la ventana
-            const compact = () => (desktop ? 560 : window.innerWidth - 32)
-            const full = () => (desktop ? Math.min(1040, window.innerWidth - 96) : window.innerWidth - 32)
+  const close = (item) => {
+    const details = item.querySelector('.pcard__details')
+    if (!item.classList.contains('is-open')) return
+    gsap.killTweensOf(details)
+    gsap.to(details, {
+      height: 0,
+      autoAlpha: 0,
+      duration: reduced() ? 0 : 0.2,
+      ease: 'power2.in',
+      onComplete: () => {
+        item.classList.remove('is-open')
+        item.style.height = ''
+      },
+    })
+  }
 
-            gsap.set(details, { height: 0, autoAlpha: 0 })
-            gsap.set(card, { width: compact })
-
-            const tl = gsap.timeline({
-              defaults: { ease: 'power2.inOut' },
-              scrollTrigger: {
-                trigger: scene,
-                start: 'top top',
-                end: 'bottom bottom',
-                scrub: 0.6,
-                invalidateOnRefresh: true,
-              },
-            })
-
-            tl.to(card, { width: full, borderColor: 'rgba(124, 92, 255, 0.8)', boxShadow: '0 30px 80px rgba(124, 92, 255, 0.18)', duration: 1 })
-              .to(details, { height: 'auto', autoAlpha: 1, duration: 1 }, '<')
-              .from(scene.querySelectorAll('.pcard__details [data-stagger]'), { y: 24, autoAlpha: 0, stagger: 0.12, duration: 0.6 }, '-=0.4')
-              .to({}, { duration: 1.4 }) // se queda abierta un rato para leerla
-              .to(details, { height: 0, autoAlpha: 0, duration: 1 })
-              .to(card, { width: compact, borderColor: 'rgba(38, 41, 49, 1)', boxShadow: '0 0 0 rgba(0,0,0,0)', duration: 1 }, '<')
-          })
-        }
-      )
-    },
-    { scope: ref }
-  )
+  const onEnter = (e) => canHover() && open(e.currentTarget)
+  const onLeave = (e) => canHover() && close(e.currentTarget)
+  const onClick = (e) => {
+    if (canHover() || e.target.closest('a')) return
+    const item = e.currentTarget
+    item.classList.contains('is-open') ? close(item) : open(item)
+  }
+  const onFocus = (e) => open(e.currentTarget)
+  const onBlur = (e) => {
+    if (!e.currentTarget.contains(e.relatedTarget)) close(e.currentTarget)
+  }
 
   return (
-    <section id="proyectos" ref={ref} className="projects">
-      <div className="container projects__header">
-        <h2 className="section__title" data-reveal>Proyectos</h2>
-        <p className="projects__hint" data-reveal>Haz scroll para ver cada uno a detalle ↓</p>
-      </div>
+    <section id="proyectos" ref={ref} className="section container projects">
+      <h2 className="section__title" data-reveal>Proyectos</h2>
+      <p className="projects__hint" data-reveal>Pasa el mouse sobre un proyecto para ver el detalle (en celular, tócalo).</p>
 
-      {projects.map((p, i) => (
-        <div className="pscene" key={p.title}>
-          <div className="pscene__sticky">
+      <div className="pgrid">
+        {projects.map((p, i) => (
+          <div
+            key={p.title}
+            className="pitem"
+            data-reveal
+            tabIndex={0}
+            onMouseEnter={onEnter}
+            onMouseLeave={onLeave}
+            onClick={onClick}
+            onFocus={onFocus}
+            onBlur={onBlur}
+          >
             <article className="pcard">
               <header className="pcard__top">
-                <span className="pcard__index">{pad(i + 1)} / {pad(projects.length)}</span>
+                <span className="pcard__index">{pad(i + 1)}</span>
                 <h3>{p.title}</h3>
                 <p className="pcard__summary">{p.summary}</p>
                 <ul className="tags">
@@ -77,47 +91,40 @@ export default function Projects() {
               </header>
 
               <div className="pcard__details">
-                <div className="pcard__grid">
-                  <div className="pcard__text">
-                    <div data-stagger>
-                      <h4>Problema</h4>
-                      <p>{p.problem}</p>
-                    </div>
-                    <div data-stagger>
-                      <h4>Resultado</h4>
-                      <p>{p.result}</p>
-                    </div>
-                    {(p.demo || p.repo) && (
-                      <div className="pcard__links" data-stagger>
-                        {p.demo && <a href={p.demo} target="_blank" rel="noreferrer" className="btn btn--primary">Ver demo ↗</a>}
-                        {p.repo && <a href={p.repo} target="_blank" rel="noreferrer" className="btn">Código ↗</a>}
-                      </div>
-                    )}
+                <div className="pcard__inner">
+                  <div data-stagger>
+                    <h4>Problema</h4>
+                    <p>{p.problem}</p>
+                  </div>
+                  <div data-stagger>
+                    <h4>Resultado</h4>
+                    <p>{p.result}</p>
                   </div>
 
-                  {/* Ventana tipo editor con el proyecto descrito como código */}
+                  {/* Ventana tipo editor con el stack como código */}
                   <div className="pcard__code" data-stagger aria-hidden="true">
-                    <div className="pcard__code-bar">
-                      <span /><span /><span />
-                      <em>project.js</em>
-                    </div>
+                    <div className="pcard__code-bar"><span /><span /><span /><em>project.js</em></div>
                     <pre>
                       <code>
-                        <span className="c">{`// ${p.title}`}</span>{'\n'}
-                        <span className="k">const</span> project = {'{'}{'\n'}
-                        {'  '}stack: [{p.stack.map((t, j) => (
+                        <span className="k">const</span> stack = [{p.stack.map((t, j) => (
                           <span key={t}><span className="s">'{t}'</span>{j < p.stack.length - 1 ? ', ' : ''}</span>
-                        ))}],{'\n'}
-                        {'}'}
+                        ))}]
                       </code>
                     </pre>
                   </div>
+
+                  {(p.demo || p.repo) && (
+                    <div className="pcard__links" data-stagger>
+                      {p.demo && <a href={p.demo} target="_blank" rel="noreferrer" className="btn btn--primary">Ver demo ↗</a>}
+                      {p.repo && <a href={p.repo} target="_blank" rel="noreferrer" className="btn">Código ↗</a>}
+                    </div>
+                  )}
                 </div>
               </div>
             </article>
           </div>
-        </div>
-      ))}
+        ))}
+      </div>
     </section>
   )
 }

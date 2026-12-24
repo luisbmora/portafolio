@@ -78,64 +78,57 @@ ul, ol { list-style: none; }
 .about__stats span { color: var(--muted); }
 @media (max-width: 800px) { .about { grid-template-columns: 1fr; gap: 2rem; } }
 
-/* ===== Proyectos (tarjetas que se fijan y expanden con el scroll) ===== */
-.projects { padding-top: 7rem; }
-.projects__header .section__title { margin-bottom: .75rem; }
-.projects__hint { color: var(--muted); margin-bottom: 1rem; }
+/* ===== Proyectos (tarjetas compactas que se abren al pasar el mouse) ===== */
+.projects__hint { color: var(--muted); margin: -2rem 0 2rem; }
+.pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.25rem; align-items: start; }
 
-.pscene { height: 260vh; position: relative; }
-.pscene__sticky {
-  position: sticky; top: 0; height: 100vh;
-  display: flex; align-items: center; justify-content: center;
-  padding: 5rem 1rem 2rem; /* deja espacio para el navbar */
-}
+.pitem { position: relative; z-index: 1; outline: none; cursor: pointer; }
+.pitem.is-open { z-index: 30; }
 .pcard {
-  width: min(560px, 100%); max-width: 100%;
-  max-height: calc(100vh - 7rem); overflow: hidden;
-  background: color-mix(in srgb, var(--bg-soft) 92%, transparent);
+  position: relative; z-index: 1;
+  background: color-mix(in srgb, var(--bg-soft) 94%, transparent);
   backdrop-filter: blur(6px);
-  border: 1px solid var(--border); border-radius: 20px;
-  padding: 1.75rem;
+  border: 1px solid var(--border); border-radius: 18px;
+  padding: 1.4rem;
+  transition: border-color .25s, box-shadow .25s, transform .25s;
 }
-.pcard__top { display: grid; gap: .75rem; }
-.pcard__index { font-family: var(--font-display); color: var(--accent); font-size: .9rem; letter-spacing: .08em; }
-.pcard__top h3 { font-family: var(--font-display); font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.1; }
-.pcard__summary { color: var(--muted); }
+.pitem:hover .pcard, .pitem:focus-visible .pcard { border-color: var(--accent); }
 
-.pcard__details { overflow: hidden; }
-.pcard__grid {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
-  padding-top: 1.75rem; margin-top: 1.5rem; border-top: 1px solid var(--border);
+/* Abierta: la tarjeta flota sobre las demás sin mover la cuadrícula */
+.pitem.is-open .pcard {
+  position: absolute; top: 0; left: -10px; right: -10px; z-index: 20;
+  border-color: var(--accent);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .55), 0 0 0 1px rgba(124, 92, 255, .35);
+  transform: translateY(-6px);
 }
-.pcard__text { display: grid; gap: 1.25rem; align-content: start; }
-.pcard__text h4 { font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; color: var(--accent); margin-bottom: .35rem; }
-.pcard__text p { color: var(--text); opacity: .85; }
-.pcard__links { display: flex; gap: .75rem; flex-wrap: wrap; }
 
-.pcard__code { background: #0a0b0e; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; align-self: start; }
-.pcard__code-bar { display: flex; align-items: center; gap: 6px; padding: .6rem .85rem; border-bottom: 1px solid var(--border); }
-.pcard__code-bar span { width: 10px; height: 10px; border-radius: 50%; background: #3a3d46; }
+.pcard__top { display: grid; gap: .6rem; }
+.pcard__index { font-family: var(--font-display); color: var(--accent); font-size: .85rem; letter-spacing: .1em; }
+.pcard__top h3 { font-family: var(--font-display); font-size: 1.3rem; line-height: 1.2; }
+.pcard__summary { color: var(--muted); font-size: .92rem; }
+
+.pcard__details { height: 0; overflow: hidden; visibility: hidden; opacity: 0; }
+.pcard__inner { display: grid; gap: 1rem; padding-top: 1.1rem; margin-top: 1.1rem; border-top: 1px solid var(--border); }
+.pcard__inner h4 { font-size: .72rem; text-transform: uppercase; letter-spacing: .1em; color: var(--accent); margin-bottom: .25rem; }
+.pcard__inner p { font-size: .92rem; opacity: .9; }
+.pcard__links { display: flex; gap: .6rem; flex-wrap: wrap; }
+.pcard__links .btn { padding: .55rem 1.1rem; font-size: .9rem; }
+
+.pcard__code { background: #0a0b0e; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+.pcard__code-bar { display: flex; align-items: center; gap: 6px; padding: .5rem .75rem; border-bottom: 1px solid var(--border); }
+.pcard__code-bar span { width: 9px; height: 9px; border-radius: 50%; }
 .pcard__code-bar span:nth-child(1) { background: #ff5f57; }
 .pcard__code-bar span:nth-child(2) { background: #febc2e; }
 .pcard__code-bar span:nth-child(3) { background: #28c840; }
-.pcard__code-bar em { margin-left: .5rem; font-style: normal; font-size: .8rem; color: var(--muted); }
-.pcard__code pre { margin: 0; padding: 1rem 1.1rem; font: .85rem/1.7 "JetBrains Mono", ui-monospace, Menlo, monospace; white-space: pre-wrap; color: #ecedee; }
-.pcard__code .c { color: #6b6f7a; }
+.pcard__code-bar em { margin-left: .4rem; font-style: normal; font-size: .75rem; color: var(--muted); }
+.pcard__code pre { margin: 0; padding: .75rem .9rem; font: .8rem/1.6 "JetBrains Mono", ui-monospace, Menlo, monospace; white-space: pre-wrap; color: #ecedee; }
 .pcard__code .k { color: #c792ea; }
 .pcard__code .s { color: #a5e075; }
 
-@media (max-width: 899px) {
-  .pscene { height: 200vh; }
-  .pcard { padding: 1.25rem; overflow-y: auto; }
-  .pcard__grid { grid-template-columns: 1fr; gap: 1.25rem; }
-  .pcard__code pre { font-size: .78rem; }
-}
-
-/* Con "reducir movimiento": sin sticky ni animación, todo abierto */
-@media (prefers-reduced-motion: reduce) {
-  .pscene { height: auto; }
-  .pscene__sticky { position: static; height: auto; padding: 1rem; }
-  .pcard { width: min(1040px, 100%); max-height: none; }
+/* En touch la tarjeta se abre en su lugar (empuja a las de abajo) */
+@media (hover: none), (pointer: coarse) {
+  .pitem.is-open { height: auto !important; }
+  .pitem.is-open .pcard { position: relative; left: 0; right: 0; transform: none; }
 }
 
 /* ===== Stack ===== */
