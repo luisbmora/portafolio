@@ -22,7 +22,7 @@ export const about = {
   paragraphs: [
     'Soy desarrollador Full Stack con más de 4 años creando aplicaciones web y móviles para gobierno y sector privado.',
     'En el Gobierno de Zapopan lidero el desarrollo de PredialApp, la app oficial para consultar y pagar el predial, y definí la arquitectura del nuevo sistema de reclutamiento del servicio militar. Antes desarrollé módulos críticos para la plataforma digital de la Fiscalía del Estado de Baja California.',
-    'Me gusta estar en todo el ciclo: entender al usuario, elegir el stack, construir y capacitar a quienes usan el sistema.',
+    'Me gusta estar en todo el ciclo: entender al usuario, elegir el stack, construir, desplegar en la nube (AWS) y capacitar a quienes usan el sistema.',
   ],
   // ✏️ Si tienes cifras reales (usuarios de PredialApp, personas capacitadas), ponlas aquí.
   stats: [
@@ -80,7 +80,7 @@ export const skills = [
   { group: 'Backend', items: ['C#', '.NET', 'Node.js', 'PHP', 'APIs REST'] },
   { group: 'Frontend y Móvil', items: ['React', 'JavaScript', '.NET MAUI', 'HTML', 'CSS', 'GSAP'] },
   { group: 'Datos', items: ['SQL Server', 'Modelado de datos'] },
-  { group: 'Nube y despliegue', items: ['AWS', 'Vercel'] },
+  { group: 'Nube y despliegue', items: ['AWS EC2', 'AWS S3', 'AWS Lambda', 'AWS RDS', 'Vercel'] },
   { group: 'Herramientas y procesos', items: ['Git', 'GitLab', 'GitHub', 'Levantamiento de requerimientos', 'Capacitación'] },
 ]
 
