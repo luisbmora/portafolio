@@ -161,7 +161,11 @@ ul, ol { list-style: none; }
 .contact p { color: var(--muted); font-size: 1.15rem; }
 .contact .hero__actions { justify-content: center; }
 .contact__socials { display: flex; justify-content: center; gap: 2rem; margin-top: 2.5rem; color: var(--muted); }
-.contact__socials a:hover { color: var(--accent); }
+.contact__socials a { display: inline-flex; align-items: center; gap: .5rem; font-weight: 500; transition: color .2s, transform .2s; }
+.contact__socials a svg { font-size: 1.4rem; }
+.contact__socials a:hover { color: var(--accent); transform: translateY(-2px); }
+.btn--whatsapp { display: inline-flex; align-items: center; gap: .5rem; }
+.btn--whatsapp svg { font-size: 1.2rem; }
 
 .footer { padding-block: 2rem; border-top: 1px solid var(--border); color: var(--muted); font-size: .9rem; text-align: center; }
 
