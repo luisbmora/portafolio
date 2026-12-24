@@ -17,6 +17,7 @@ Abre http://localhost:5173
 | Colores y tipografía | variables al inicio de `src/styles/global.css` |
 | Título y descripción para Google / LinkedIn | `index.html` |
 | CV descargable | `public/cv.pdf` |
+| Número y mensaje de WhatsApp | `whatsapp` en `src/data/portfolio.js` |
 | Imágenes de proyectos | `public/projects/` (los nombres van en `portfolio.js`) |
 | Imagen al compartir el link (1200×630) | `public/og-image.jpg` |
 

@@ -140,3 +140,24 @@ ul, ol { list-style: none; }
 .contact__socials a:hover { color: var(--accent); }
 
 .footer { padding-block: 2rem; border-top: 1px solid var(--border); color: var(--muted); font-size: .9rem; text-align: center; }
+
+/* ===== WhatsApp ===== */
+.btn--whatsapp { background: #25d366; border-color: #25d366; color: #0c0d10; font-weight: 600; }
+.btn--whatsapp:hover { background: #1ebe5b; border-color: #1ebe5b; }
+.wa-float {
+  position: fixed; right: 1.5rem; bottom: 1.5rem; z-index: 60;
+  display: flex; align-items: center; gap: .5rem;
+  padding: .85rem 1.1rem; border-radius: 999px;
+  background: #25d366; color: #0c0d10; font-weight: 600;
+  box-shadow: 0 10px 30px rgba(0,0,0,.35);
+  transition: transform .2s;
+}
+.wa-float:hover { transform: translateY(-3px); }
+.wa-float__pulse {
+  position: absolute; inset: 0; border-radius: inherit;
+  background: #25d366; z-index: -1;
+}
+@media (max-width: 600px) {
+  .wa-float { padding: .9rem; }
+  .wa-float__label { display: none; }
+}

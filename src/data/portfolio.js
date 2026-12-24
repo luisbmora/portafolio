@@ -6,6 +6,11 @@ export const profile = {
   tagline: 'Construyo aplicaciones web y móviles que la gente usa todos los días para hacer trámites y pagos.',
   location: 'Guadalajara, México',
   email: 'moraluis718@gmail.com',
+  // WhatsApp: número con lada de país, sin espacios ni signos
+  whatsapp: {
+    number: '523511477529',
+    message: 'Hola Luis, vi tu portafolio y me gustaría platicar sobre un proyecto.',
+  },
   cv: '/cv.pdf', // coloca tu CV en /public/cv.pdf
   socials: [
     { label: 'LinkedIn', url: 'https://www.linkedin.com/in/luis-barajas-mora-fullstack/' },
