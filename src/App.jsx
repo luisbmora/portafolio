@@ -8,12 +8,14 @@ import Experience from './components/Experience'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 import WhatsAppButton from './components/WhatsAppButton'
+import CodeBackground from './components/CodeBackground'
 
 export default function App() {
   useSmoothScroll()
 
   return (
     <>
+      <CodeBackground />
       <Navbar />
       <main>
         <Hero />

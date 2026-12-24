@@ -189,3 +189,14 @@ ul, ol { list-style: none; }
   .wa-float { padding: .9rem; }
   .wa-float__label { display: none; }
 }
+
+/* ===== Fondo animado de código ===== */
+.code-bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+.code-bg__glow {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(600px circle at 85% 10%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 60%),
+    radial-gradient(500px circle at 5% 90%, rgba(40, 90, 200, .12), transparent 60%),
+    radial-gradient(ellipse at center, transparent 40%, rgba(12, 13, 16, .65) 100%);
+}
+main, .footer { position: relative; z-index: 1; }
