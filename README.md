@@ -2,10 +2,20 @@
 
 ## Arrancar
 
+Este proyecto usa **pnpm** (más seguro frente a paquetes comprometidos). Si no lo tienes:
+
 ```bash
-npm install
-npm run dev
+npm install -g pnpm@latest
 ```
+
+Luego:
+
+```bash
+pnpm install
+pnpm dev
+```
+
+La primera vez se crea `pnpm-lock.yaml`: súbelo a GitHub para que Vercel use pnpm con las mismas versiones.
 
 Abre http://localhost:5173
 
