@@ -9,7 +9,7 @@ export const profile = {
   cv: '/cv.pdf', // coloca tu CV en /public/cv.pdf
   socials: [
     { label: 'LinkedIn', url: 'https://www.linkedin.com/in/luis-barajas-mora-fullstack/' },
-    { label: 'GitHub', url: 'https://github.com/tu-usuario' }, // ✏️ cambia por tu usuario
+    { label: 'GitHub', url: 'https://github.com/luisbmora' },
   ],
 }
 
