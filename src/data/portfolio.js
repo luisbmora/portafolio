@@ -80,6 +80,7 @@ export const skills = [
   { group: 'Backend', items: ['C#', '.NET', 'Node.js', 'PHP', 'APIs REST'] },
   { group: 'Frontend y Móvil', items: ['React', 'JavaScript', '.NET MAUI', 'HTML', 'CSS', 'GSAP'] },
   { group: 'Datos', items: ['SQL Server', 'Modelado de datos'] },
+  { group: 'Nube y despliegue', items: ['AWS', 'Vercel'] },
   { group: 'Herramientas y procesos', items: ['Git', 'GitLab', 'GitHub', 'Levantamiento de requerimientos', 'Capacitación'] },
 ]
 
