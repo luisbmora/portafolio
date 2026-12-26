@@ -69,7 +69,7 @@ export const projects = [
     summary: 'Plataformas y apps a la medida para empresas locales de telecomunicaciones y de la industria alimentaria.',
     problem: 'Una empresa de telecomunicaciones local necesitaba plataformas y servicios web para su operación, y una empresa del giro de embutidos llevaba el control de entradas y salidas de su personal sin un sistema confiable.',
     result: 'Desarrollé plataformas y servicios para la empresa de telecomunicaciones, y una app interna de registro de entrada y salida de personal que centraliza las asistencias y facilita su consulta.',
-    stack: ['Full Stack', 'GitHub'], // ✏️ agrega el stack que usaste
+    stack: ['.NET', 'PHP', 'React', 'GitHub'],
     image: '/projects/freelance.jpg',
     demo: '',
     repo: '',
