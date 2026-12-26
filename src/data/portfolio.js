@@ -66,9 +66,9 @@ export const projects = [
   },
   {
     title: 'Sistemas a la medida (Freelance)',
-    summary: 'Aplicaciones web full stack para automatizar procesos de clientes del sector privado.',
-    problem: '✏️ Describe un cliente o proyecto concreto.',
-    result: '✏️ ¿Qué lograste? Usa números si puedes.',
+    summary: 'Plataformas y apps a la medida para empresas locales de telecomunicaciones y de la industria alimentaria.',
+    problem: 'Una empresa de telecomunicaciones local necesitaba plataformas y servicios web para su operación, y una empresa del giro de embutidos llevaba el control de entradas y salidas de su personal sin un sistema confiable.',
+    result: 'Desarrollé plataformas y servicios para la empresa de telecomunicaciones, y una app interna de registro de entrada y salida de personal que centraliza las asistencias y facilita su consulta.',
     stack: ['Full Stack', 'GitHub'], // ✏️ agrega el stack que usaste
     image: '/projects/freelance.jpg',
     demo: '',
@@ -95,7 +95,7 @@ export const experience = [
     period: 'Jun 2024 — May 2025',
     role: 'Desarrollador Full Stack',
     company: 'Freelance',
-    description: 'Aplicaciones web a la medida para el sector privado: definición de alcances, arquitectura, desarrollo y presentación de avances directamente con clientes.',
+    description: 'Plataformas y servicios para empresas locales de telecomunicaciones y una app interna de control de asistencia para una empresa de embutidos: definición de alcances, arquitectura, desarrollo y presentación de avances directamente con clientes.',
   },
   {
     period: 'Jul 2022 — May 2024',
